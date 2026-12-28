@@ -96,6 +96,13 @@ final class SpendingPolicyTest extends TestCase
         }
     }
 
+    public function testRejectsANonContractAssetAddress(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('must be a contract address (C...)');
+        SpendingPolicy::denyAll()->allowAsset('GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7', '10');
+    }
+
     public function testRejectsAnInvalidAddress(): void
     {
         $this->expectException(InvalidAddressException::class);

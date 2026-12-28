@@ -48,10 +48,15 @@ impl SpendingPolicy {
     /// at most `$maxPerPayment` base units each, as a decimal string.
     ///
     /// @throws InvalidAddressException
-    /// @throws \InvalidArgumentException for a malformed or non-positive amount.
+    /// @throws \InvalidArgumentException for a non-contract asset address or a malformed/non-positive amount.
     pub fn allow_asset(&self, assetContract: &str, maxPerPayment: &str) -> BindResult<Self> {
         guard(|| {
             let asset = parse_address(assetContract)?;
+            if !matches!(asset, ScAddress::Contract(_)) {
+                return Err(invalid_argument(
+                    "assetContract must be a contract address (C...)",
+                ));
+            }
             let max = parse_amount(maxPerPayment)?;
             if max == 0 {
                 return Err(invalid_argument(

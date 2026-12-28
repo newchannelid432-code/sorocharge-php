@@ -13,6 +13,10 @@ crate added five public functions and the `SpendingPolicy` and
 (which `ChargeParams` already uses) and the HTTP retry helper, and checks the
 binding against core's own golden vectors.
 
+### Fixed
+
+- `SpendingPolicy::allowAsset()` now throws `\InvalidArgumentException` when given a non-contract address (such as `G...`), matching `ChargeParams` ([#67](https://github.com/sorocharge/sorocharge-php/issues/67)).
+
 ### Added
 
 - `Sorocharge::verifyDelegatedThreshold($entry, $expected, $currentLedger,
@@ -92,6 +96,10 @@ binding against core's own golden vectors.
 
 ## [0.2.0] — 2026-11-04
 
+### Fixed
+
+- `SpendingPolicy::allowAsset()` now throws `\InvalidArgumentException` when given a non-contract address (such as `G...`), matching `ChargeParams` ([#67](https://github.com/sorocharge/sorocharge-php/issues/67)).
+
 ### Added
 
 - `Sorocharge::verifyTransferEffects(array $events, ChargeParams $expected)`,
@@ -157,6 +165,10 @@ PHP 8.1 on either platform, or on macOS at all, before this release.
 ## [0.1.0] — 2026-10-20
 
 First release: the signer, bound for PHP.
+
+### Fixed
+
+- `SpendingPolicy::allowAsset()` now throws `\InvalidArgumentException` when given a non-contract address (such as `G...`), matching `ChargeParams` ([#67](https://github.com/sorocharge/sorocharge-php/issues/67)).
 
 ### Added
 
